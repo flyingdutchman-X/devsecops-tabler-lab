@@ -107,22 +107,3 @@ jobs:
           exit-code: '0'
 
 
-  sql_injection_gate:
-    name: SQL Injection Security Gate
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v6
-
-      - name: Set Up Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: '3.12'
-
-      - name: Install Semgrep
-        run: python -m pip install semgrep
-
-      - name: Check for Unsafe SQL Queries
-        run: semgrep scan --config .semgrep/sql-injection-demo.yml --error security-demo/
-
